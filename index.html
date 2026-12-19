@@ -45,6 +45,26 @@
   .cta:active{transform:scale(.97)}
   @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
 
+
+  /* character between Get started and the world */
+  .char{width:min(74vw,290px);margin:0 auto 4px;animation:floaty 3.4s ease-in-out infinite;filter:drop-shadow(0 12px 22px #000a)}
+  .char svg{display:block;width:100%;height:auto;overflow:visible}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+  /* Shodhs + Mood Indigo: colour and size keep changing */
+  .b-left b{display:inline-block;transform-origin:left center;animation:nameSize 2.4s ease-in-out infinite,nameColor 4.8s linear infinite}
+  .logo{animation:logoPulse 2.4s ease-in-out infinite}
+  .mi{display:inline-block;transform-origin:right center;animation:miSize 2.4s ease-in-out infinite,miHue 4.8s linear infinite}
+  @keyframes nameSize{0%,100%{transform:scale(1)}50%{transform:scale(1.24)}}
+  @keyframes miSize{0%,100%{transform:scale(1.22)}50%{transform:scale(.9)}}
+  @keyframes logoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+  @keyframes nameColor{0%,100%{color:#f6f3ee}20%{color:#ffb347}40%{color:#ff5d9e}60%{color:#7be3ff}80%{color:#9dff8a}}
+  @keyframes miHue{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}
+  .brandbar.burst .b-left b{animation-duration:.45s,.9s}
+  .brandbar.burst .mi{animation-duration:.45s,.9s}
+  .brandbar.burst .logo{animation-duration:.45s}
+  @media (prefers-reduced-motion:reduce){.b-left b,.mi,.logo,.char{animation:none}}
+
   /* ---------- screen 2: mic + ring ---------- */
   h1{font-size:27px;line-height:1.12;margin:6px 0 4px;font-weight:900;letter-spacing:-.4px;text-transform:uppercase}
   h1 span{background:linear-gradient(90deg,#ffd9a3,var(--gold) 55%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -102,7 +122,7 @@
 <div class="bgimg" id="bgimg"></div><div class="veil"></div>
 
 <div class="wrap">
-  <div class="brandbar">
+  <div class="brandbar" id="brandbar">
     <div class="b-left"><img class="logo" alt="Shodhs"><b>Shodhs</b></div>
     <div><span class="mi" id="miText">MOOD INDIGO</span><img class="mi-img" id="miImg" alt="Mood Indigo"></div>
   </div>
@@ -110,6 +130,39 @@
   <!-- ===== SCREEN 1: your platform's look ===== -->
   <section id="landing">
     <button class="cta" id="start">Get started</button>
+<div class="char"><svg viewBox="0 0 300 270" role="img" aria-label="Skull-paint character with moving eyes">
+  <defs>
+    <radialGradient id="skin" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d6d2c9"/></radialGradient>
+    <radialGradient id="glowc" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#e29d5c" stop-opacity=".5"/><stop offset="1" stop-color="#e29d5c" stop-opacity="0"/></radialGradient>
+    <clipPath id="eL"><ellipse cx="108" cy="134" rx="17" ry="9.5"><animate attributeName="ry" values="9.5;9.5;1;9.5;9.5" keyTimes="0;.82;.88;.94;1" dur="4.2s" repeatCount="indefinite"/></ellipse></clipPath><clipPath id="eR"><ellipse cx="192" cy="134" rx="17" ry="9.5"><animate attributeName="ry" values="9.5;9.5;1;9.5;9.5" keyTimes="0;.82;.88;.94;1" dur="4.2s" repeatCount="indefinite"/></ellipse></clipPath>
+  </defs>
+  <ellipse cx="150" cy="140" rx="150" ry="125" fill="url(#glowc)"/>
+  <path d="M10 270 Q22 224 92 210 L150 252 L208 210 Q278 224 290 270 Z" fill="#d9d3c7"/>
+  <path d="M92 210 L150 252 L208 210 L192 202 L150 234 L108 202 Z" fill="#8a8d95"/>
+  <rect x="120" y="200" width="60" height="44" rx="10" fill="#a96b4a"/>
+  <ellipse cx="55" cy="140" rx="11" ry="21" fill="#b9785a"/><ellipse cx="245" cy="140" rx="11" ry="21" fill="#b9785a"/>
+  <g fill="none" stroke="#e29d5c" stroke-width="2.4">
+    <circle cx="55" cy="172" r="6.5"><animateTransform attributeName="transform" type="rotate" values="-8 55 160;8 55 160;-8 55 160" dur="2.6s" repeatCount="indefinite"/></circle>
+    <circle cx="245" cy="172" r="6.5"><animateTransform attributeName="transform" type="rotate" values="8 245 160;-8 245 160;8 245 160" dur="2.6s" repeatCount="indefinite"/></circle>
+  </g>
+  <path d="M56 122 Q48 36 150 22 Q252 36 244 122 L230 98 Q150 50 70 98 Z" fill="#0b0b0e"/>
+  <path d="M66 100 Q150 46 234 100 L241 152 Q238 214 150 242 Q62 214 59 152 Z" fill="url(#skin)" stroke="#1a1a1f" stroke-width="2"/>
+  <path d="M70 100 L82 68 L100 92 L118 60 L134 88 L152 56 L168 88 L184 60 L200 92 L218 68 L230 100 Q150 58 70 100 Z" fill="#0b0b0e"/>
+  <path d="M66 102 L94 114 L74 128 Z" fill="#0b0b0e"/><path d="M234 102 L206 114 L226 128 Z" fill="#0b0b0e"/>
+  <path d="M150 64 L146 84 L153 98" stroke="#0b0b0e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path d="M78 112 L141 124 Q150 148 128 158 Q96 164 80 142 Q73 127 78 112 Z" fill="#0b0b0e"/>
+  <path d="M222 112 L159 124 Q150 148 172 158 Q204 164 220 142 Q227 127 222 112 Z" fill="#0b0b0e"/>
+  <g clip-path="url(#eL)"><rect x="88" y="118" width="40" height="32" fill="#f7f5ef"/>
+      <g><animateMotion dur="2.8s" repeatCount="indefinite" path="M0,-5 A5,5 0 1,1 0,5 A5,5 0 1,1 0,-5"/>
+        <circle cx="108" cy="134" r="8" fill="#e29d5c"/><circle cx="108" cy="134" r="3.6" fill="#0b0b0e"/><circle cx="105.4" cy="131" r="1.5" fill="#fff"/></g></g><g clip-path="url(#eR)"><rect x="172" y="118" width="40" height="32" fill="#f7f5ef"/>
+      <g><animateMotion dur="2.8s" repeatCount="indefinite" path="M0,-5 A5,5 0 1,1 0,5 A5,5 0 1,1 0,-5"/>
+        <circle cx="192" cy="134" r="8" fill="#e29d5c"/><circle cx="192" cy="134" r="3.6" fill="#0b0b0e"/><circle cx="189.4" cy="131" r="1.5" fill="#fff"/></g></g>
+  <path d="M150 150 L138 186 Q150 194 162 186 Z" fill="#0b0b0e"/>
+  <path d="M74 166 Q94 198 128 204" stroke="#bdb8ad" stroke-width="3" fill="none" opacity=".7"/><path d="M226 166 Q206 198 172 204" stroke="#bdb8ad" stroke-width="3" fill="none" opacity=".7"/>
+  <path d="M84 186 Q150 214 216 186" fill="none" stroke="#0b0b0e" stroke-width="6" stroke-linecap="round"/>
+  <g stroke="#0b0b0e" stroke-width="2.4" stroke-linecap="round"><line x1="100" y1="177.0" x2="100" y2="193.0"/><line x1="107" y1="193.0" x2="107" y2="206.0"/><line x1="114" y1="180.8" x2="114" y2="196.8"/><line x1="121" y1="196.8" x2="121" y2="209.8"/><line x1="128" y1="183.4" x2="128" y2="199.4"/><line x1="135" y1="199.4" x2="135" y2="212.4"/><line x1="142" y1="184.8" x2="142" y2="200.8"/><line x1="149" y1="200.8" x2="149" y2="213.8"/><line x1="156" y1="184.9" x2="156" y2="200.9"/><line x1="163" y1="200.9" x2="163" y2="213.9"/><line x1="170" y1="183.7" x2="170" y2="199.7"/><line x1="177" y1="199.7" x2="177" y2="212.7"/><line x1="184" y1="181.3" x2="184" y2="197.3"/><line x1="191" y1="197.3" x2="191" y2="210.3"/><line x1="198" y1="177.6" x2="198" y2="193.6"/><line x1="205" y1="193.6" x2="205" y2="206.6"/></g>
+  <path d="M122 233 Q150 241 178 233" stroke="#0b0b0e" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg></div>
     <div class="hero"><img id="heroImg" alt="The world is bigger"></div>
     <div class="tag">Be the next<br>engineer in Toronto.</div>
   </section>
@@ -278,7 +331,7 @@ function finish(month){
 hit.addEventListener("click",spin); tapBtn.addEventListener("click",spin);
 
 /* ---------- screen 1 -> screen 2 ---------- */
-$("start").addEventListener("click",()=>{ document.body.classList.add("play"); window.scrollTo(0,0); });
+$("start").addEventListener("click",()=>{ const bb=$("brandbar"); bb.classList.add("burst"); setTimeout(()=>bb.classList.remove("burst"),1800); document.body.classList.add("play"); window.scrollTo(0,0); });
 if(qs.has("reset")){try{localStorage.removeItem(STORE);}catch(e){}}
 let prev=null; try{prev=JSON.parse(localStorage.getItem(STORE));}catch(e){}
 if(prev&&prev.m>=1&&prev.m<=12&&prev.code){ document.body.classList.add("play"); show(prev.m,false,prev.code,prev.th||THOUGHTS[0]); }
